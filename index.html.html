@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hidup Lapang dengan Berbagi - PAI & BP Kelas 5 | HERMAN, S.Pd.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #06281e;
+      --emerald-mid: #0b4634;
+      --emerald-light: #136f52;
+      --gold-1: #fde68a;
+      --gold-2: #f59e0b;
+      --gold-3: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top center, #115e45 0%, #073326 45%, #041d15 100%);
+      color: #fefce8;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-arab {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Animated Arabesque Background */
+    .arabesque-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fbbf24' stroke-width='1'%3E%3Cpath d='M40 0L50 30L80 40L50 50L40 80L30 50L0 40L30 30Z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Cpath d='M0 0L18 18M80 0L62 18M0 80L18 62M80 80L62 62'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      animation: panPattern 35s linear infinite;
+    }
+
+    @keyframes panPattern {
+      0% { background-position: 0 0; }
+      100% { background-position: 160px 160px; }
+    }
+
+    /* Floating lanterns */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .lantern-sway {
+      transform-origin: top center;
+      animation: sway 4.5s ease-in-out infinite;
+    }
+    .lantern-sway-slow {
+      transform-origin: top center;
+      animation: sway 6s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(245, 158, 11, 0.45), 0 0 60px rgba(245, 158, 11, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.8), 0 0 90px rgba(245, 158, 11, 0.35); }
+    }
+    .glow-gold {
+      animation: pulseGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes coinDrop {
+      0% { transform: translateY(-30px) scale(0.8); opacity: 0; }
+      30% { opacity: 1; }
+      70% { transform: translateY(42px) scale(1); opacity: 1; }
+      100% { transform: translateY(52px) scale(0.6); opacity: 0; }
+    }
+    .coin-anim {
+      animation: coinDrop 2.4s ease-in infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star-twinkle {
+      animation: twinkle 2.5s ease-in-out infinite;
+    }
+
+    @keyframes grainRise {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .grain-anim {
+      animation: grainRise 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bloom {
+      0%, 100% { transform: scale(0.95) rotate(0deg); }
+      50% { transform: scale(1.06) rotate(4deg); }
+    }
+    .bloom-anim {
+      transform-origin: center;
+      animation: bloom 3s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: fadeSlideUp 0.5s ease-out forwards;
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(6, 40, 30, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #06281e;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45);
+    }
+    .nav-pill {
+      transition: all 0.25s ease;
+    }
+
+    /* Gift lid animation */
+    #gift-lid {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: 50% 90%;
+    }
+    .gift-open #gift-lid {
+      transform: translateY(-38px) rotate(-18deg);
+    }
+    #gift-sparkle {
+      opacity: 0;
+      transform: translateY(15px) scale(0.5);
+      transition: all 0.5s ease 0.15s;
+    }
+    .gift-open #gift-sparkle {
+      opacity: 1;
+      transform: translateY(-22px) scale(1);
+    }
+
+    /* Tree growth */
+    .tree-leaf {
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      transform-origin: center;
+    }
+
+    /* Hide scrollbar on mobile pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="relative selection:bg-amber-400 selection:text-emerald-950">
+
+  <!-- Animated Arabesque Background Layer -->
+  <div class="arabesque-bg"></div>
+
+  <!-- Decorative Hanging Lanterns (Left & Right) -->
+  <div class="fixed top-0 left-4 md:left-10 z-10 pointer-events-none lantern-sway">
+    <svg width="56" height="140" viewBox="0 0 60 150" fill="none">
+      <line x1="30" y1="0" x2="30" y2="55" stroke="#fbbf24" stroke-width="2"/>
+      <path d="M22 55H38L34 45H26L22 55Z" fill="#d97706"/>
+      <path d="M14 75C14 60 22 55 30 55C38 55 46 60 46 75L40 112H20L14 75Z" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="30" cy="84" r="9" fill="#fde68a" opacity="0.85"/>
+      <path d="M20 112H40L35 124H25L20 112Z" fill="#d97706"/>
+      <circle cx="30" cy="130" r="3" fill="#fbbf24"/>
+    </svg>
+  </div>
+  <div class="fixed top-0 right-4 md:right-10 z-10 pointer-events-none lantern-sway-slow">
+    <svg width="56" height="125" viewBox="0 0 60 140" fill="none">
+      <line x1="30" y1="0" x2="30" y2="42" stroke="#fbbf24" stroke-width="2"/>
+      <path d="M22 42H38L34 33H26L22 42Z" fill="#d97706"/>
+      <path d="M14 62C14 47 22 42 30 42C38 42 46 47 46 62L40 98H20L14 62Z" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="30" cy="70" r="9" fill="#fde68a" opacity="0.85"/>
+      <path d="M20 98H40L35 110H25L20 98Z" fill="#d97706"/>
+      <circle cx="30" cy="116" r="3" fill="#fbbf24"/>
+    </svg>
+  </div>
+
+  <!-- Crescent Moon & Twinkling Stars (Cover Accent) -->
+  <div class="fixed top-12 right-20 md:right-36 z-0 pointer-events-none opacity-80 hidden sm:block">
+    <svg width="86" height="86" viewBox="0 0 100 100" fill="none">
+      <path d="M68 18C52 18 39 31 39 47C39 63 52 76 68 76C73 76 77 75 81 73C75 81 65 86 54 86C34 86 18 70 18 50C18 30 34 14 54 14C60 14 66 15.5 71 18.2C70 18 69 18 68 18Z" fill="#fde68a"/>
+      <circle class="star-twinkle" cx="76" cy="34" r="3" fill="#fef08a"/>
+      <circle class="star-twinkle" style="animation-delay:.8s" cx="62" cy="48" r="2.2" fill="#fde68a"/>
+      <circle class="star-twinkle" style="animation-delay:1.4s" cx="84" cy="54" r="2" fill="#fef08a"/>
+    </svg>
+  </div>
+
+  <!-- Mosque Silhouette Bottom -->
+  <div class="fixed bottom-0 left-0 right-0 z-0 pointer-events-none opacity-25">
+    <svg viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-24 md:h-36" preserveAspectRatio="none">
+      <path d="M0 160V115H90V75L100 45L110 75V115H170C185 85 215 65 250 65C285 65 315 85 330 115H410V95C425 78 445 70 465 70C485 70 505 78 520 95V115H600V55L615 20L630 55V115H660C678 65 705 40 720 30C735 40 762 65 780 115H810V55L825 20L840 55V115H920V95C935 78 955 70 975 70C995 70 1015 78 1030 95V115H1110C1125 85 1155 65 1190 65C1225 65 1255 85 1270 115H1330V75L1340 45L1350 75V115H1440V160H0Z" fill="#02130d"/>
+    </svg>
+  </div>
+
+  <!-- ==================== COVER / LANDING PAGE (TANPA FOTO, HANYA NAMA) ==================== -->
+  <section id="cover-page" class="relative z-20 min-h-screen flex flex-col items-center justify-center px-4 py-10">
+    <div class="max-w-3xl w-full glass-card rounded-3xl p-8 md:p-12 border-2 border-amber-400/40 relative overflow-hidden page-enter text-center">
+      <!-- Subtle Corner Accent -->
+      <div class="absolute top-0 left-0 w-24 h-24 border-t-4 border-l-4 border-amber-400/60 rounded-tl-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-24 h-24 border-b-4 border-r-4 border-amber-400/60 rounded-br-3xl pointer-events-none"></div>
+
+      <div class="space-y-5 flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs md:text-sm font-semibold tracking-wide">
+          <span>✨</span> Pendidikan Agama Islam &amp; Budi Pekerti • Kelas 5 SD
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-500 bg-clip-text text-transparent">
+          Hidup Lapang dengan Berbagi
+        </h1>
+
+        <p class="text-emerald-100/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Media Pembelajaran Interaktif: <strong class="text-amber-300">Zakat, Infak, Sedekah, dan Hadiah</strong>. Dilengkapi ilustrasi animasi menarik, kalkulator zakat, simulasi pohon kebaikan, dan kuis berhadiah bintang!
+        </p>
+
+        <!-- Arabic Calligraphic Greeting -->
+        <div class="font-arab text-2xl sm:text-3xl text-amber-200/95 tracking-wide py-1">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </div>
+
+        <!-- Animated Thematic Mini SVG Banner -->
+        <div class="flex items-center justify-center gap-5 py-2">
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-900/90 border border-amber-400/40 flex items-center justify-center float-slow">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14l-1.5 7h-11L5 12Z" fill="#f59e0b"/>
+                <ellipse cx="12" cy="12" rx="7" ry="2.6" fill="#fef08a"/>
+                <circle cx="9" cy="11" r="1" fill="#d97706"/>
+                <circle cx="12" cy="10.5" r="1" fill="#d97706"/>
+                <circle cx="15" cy="11" r="1" fill="#d97706"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold text-amber-200">Zakat</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-900/90 border border-amber-400/40 flex items-center justify-center float-slow" style="animation-delay:.4s">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                <rect x="6" y="10" width="12" height="10" rx="2" fill="#10b981" stroke="#fde68a" stroke-width="1.5"/>
+                <circle cx="12" cy="6" r="2.6" fill="#fbbf24"/>
+                <line x1="9" y1="13" x2="15" y2="13" stroke="#06281e" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold text-amber-200">Infak</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-900/90 border border-amber-400/40 flex items-center justify-center float-slow" style="animation-delay:.8s">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20s-6.5-4.3-6.5-9A3.8 3.8 0 0 1 12 8.2 3.8 3.8 0 0 1 18.5 11c0 4.7-6.5 9-6.5 9Z" fill="#f59e0b"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold text-amber-200">Sedekah</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-900/90 border border-amber-400/40 flex items-center justify-center float-slow" style="animation-delay:1.2s">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="10" width="16" height="10" rx="1.5" fill="#fbbf24"/>
+                <rect x="3" y="7" width="18" height="3.5" rx="1" fill="#d97706"/>
+                <rect x="10.8" y="7" width="2.4" height="13" fill="#fef3c7"/>
+                <path d="M12 7c-2-3.5-5-2.5-4 0h4Zm0 0c2-3.5 5-2.5 4 0h-4Z" fill="#fde68a"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold text-amber-200">Hadiah</span>
+          </div>
+        </div>
+
+        <!-- Name Badge (Without Photo) -->
+        <div class="mt-2 px-8 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-emerald-950 shadow-xl border-2 border-emerald-950">
+          <p class="text-[11px] font-bold uppercase tracking-widest opacity-85">Guru Pengampu</p>
+          <p class="text-lg sm:text-xl font-extrabold leading-tight">HERMAN, S.Pd</p>
+        </div>
+
+        <div class="pt-4 flex flex-col sm:flex-row items-center gap-4 justify-center">
+          <button id="btn-start" onclick="startLearning()" class="glow-gold px-12 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-emerald-950 font-extrabold text-lg tracking-wider hover:scale-105 active:scale-95 transition-transform cursor-pointer flex items-center gap-3">
+            <span>▶</span> START
+          </button>
+          <button onclick="toggleSound()" id="sound-toggle-cover" class="px-5 py-3.5 rounded-2xl bg-emerald-900/80 border border-amber-400/40 text-amber-200 font-semibold text-sm hover:bg-emerald-800 transition cursor-pointer flex items-center gap-2">
+            <span id="sound-icon-cover">🔊</span> <span id="sound-text-cover">Suara Aktif</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-8 text-xs text-emerald-200/70 text-center">
+      &copy; 2026 Media Pembelajaran PAI &amp; BP Kelas 5 • Karya <strong class="text-amber-300">HERMAN, S.Pd</strong>
+    </p>
+  </section>
+
+  <!-- ==================== MAIN LEARNING APP ==================== -->
+  <div id="main-app" class="hidden relative z-20 min-h-screen flex flex-col pb-12">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-emerald-950/90 backdrop-blur-md border-b border-amber-400/25 shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="backToCover()" title="Kembali ke Sampul" class="w-10 h-10 rounded-xl bg-emerald-900 border border-amber-400/40 text-amber-300 hover:bg-amber-400 hover:text-emerald-950 transition flex items-center justify-center font-bold cursor-pointer">
+            🏠
+          </button>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-amber-300 leading-tight">Hidup Lapang dengan Berbagi</h2>
+            <p class="text-[11px] text-emerald-200">PAI &amp; BP Kelas 5 • <span class="font-semibold text-amber-200">HERMAN, S.Pd</span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-900/80 border border-amber-400/30 text-xs font-bold text-amber-200">
+            <span>⭐ Skor Kuis:</span>
+            <span id="header-score" class="text-yellow-300">0</span>
+          </div>
+          <button onclick="toggleSound()" id="sound-toggle-app" class="w-10 h-10 rounded-xl bg-emerald-900 border border-amber-400/40 text-amber-300 hover:bg-emerald-800 transition flex items-center justify-center cursor-pointer" title="Aktifkan/Matikan Suara">
+            <span id="sound-icon-app">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Sub-Materi Navigation Pills -->
+      <div class="max-w-6xl mx-auto px-4 pb-3 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-2 min-w-max">
+          <button onclick="showSection(1)" id="nav-1" class="nav-pill active px-4 py-2 rounded-xl bg-emerald-900/80 border border-amber-400/30 text-xs sm:text-sm text-emerald-100 cursor-pointer">1. Zakat</button>
+          <button onclick="showSection(2)" id="nav-2" class="nav-pill px-4 py-2 rounded-xl bg-emerald-900/80 border border-amber-400/30 text-xs sm:text-sm text-emerald-100 cursor-pointer">2. Infak</button>
+          <button onclick="showSection(3)" id="nav-3" class="nav-pill px-4 py-2 rounded-xl bg-emerald-900/80 border border-amber-400/30 text-xs sm:text-sm text-emerald-100 cursor-pointer">3. Sedekah</button>
+          <button onclick="showSection(4)" id="nav-4" class="nav-pill px-4 py-2 rounded-xl bg-emerald-900/80 border border-amber-400/30 text-xs sm:text-sm text-emerald-100 cursor-pointer">4. Hadiah</button>
+          <button onclick="showSection(5)" id="nav-5" class="nav-pill px-4 py-2 rounded-xl bg-emerald-900/80 border border-amber-400/30 text-xs sm:text-sm text-emerald-100 cursor-pointer">5. Perbedaan &amp; Pohon</button>
+          <button onclick="showSection(6)" id="nav-6" class="nav-pill px-4 py-2 rounded-xl bg-emerald-900/80 border border-amber-400/30 text-xs sm:text-sm text-emerald-100 cursor-pointer">6. Hikmah &amp; Kuis</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl w-full mx-auto px-4 mt-6 flex-1">
+
+      <!-- ==================== SUB MATERI 1: ZAKAT ==================== -->
+      <article id="section-1" class="sub-section glass-card rounded-3xl p-6 md:p-8 page-enter">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-400/40">Sub Materi 1 dari 6</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-300">Zakat (Mensucikan Harta &amp; Jiwa)</h3>
+            <p class="text-emerald-100 leading-relaxed">
+              <strong class="text-white">Zakat</strong> secara bahasa artinya <em class="text-amber-200">suci, tumbuh, dan berkah</em>. Secara istilah, zakat adalah mengeluarkan sebagian harta tertentu yang wajib diberikan kepada orang yang berhak menerimanya (<em>mustahik</em>).
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-emerald-950/70 border border-amber-400/25 rounded-2xl p-4">
+                <h4 class="font-bold text-amber-300 text-sm mb-1">🌾 Zakat Fitrah</h4>
+                <p class="text-xs text-emerald-100/90 leading-relaxed">Wajib dikeluarkan di bulan Ramadan berupa makanan pokok (beras) sebanyak <strong>2,5 kg</strong> atau 3,5 liter per jiwa.</p>
+              </div>
+              <div class="bg-emerald-950/70 border border-amber-400/25 rounded-2xl p-4">
+                <h4 class="font-bold text-amber-300 text-sm mb-1">💰 Zakat Mal</h4>
+                <p class="text-xs text-emerald-100/90 leading-relaxed">Zakat harta (emas, uang, hasil pertanian, dll.) sebesar <strong>2,5%</strong> jika sudah mencapai nisab dan haul (1 tahun).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-emerald-950/60 rounded-2xl p-5 border border-amber-400/20">
+            <svg width="200" height="165" viewBox="0 0 200 165" fill="none">
+              <circle cx="100" cy="82" r="65" fill="rgba(251,191,36,0.08)"/>
+              <ellipse class="grain-anim" cx="85" cy="52" rx="4" ry="7" fill="#fef08a"/>
+              <ellipse class="grain-anim" style="animation-delay:.3s" cx="102" cy="44" rx="4" ry="7" fill="#fde68a"/>
+              <ellipse class="grain-anim" style="animation-delay:.6s" cx="118" cy="54" rx="4" ry="7" fill="#fef08a"/>
+              <path d="M52 92C52 62 148 62 148 92H52Z" fill="#fef9c3"/>
+              <circle cx="80" cy="82" r="3" fill="#fde68a"/>
+              <circle cx="100" cy="76" r="3.5" fill="#fde68a"/>
+              <circle cx="122" cy="83" r="3" fill="#fde68a"/>
+              <path d="M40 92H160L142 135H58L40 92Z" fill="url(#bowlGrad)" stroke="#fde68a" stroke-width="2"/>
+              <rect x="65" y="135" width="70" height="10" rx="5" fill="#b45309"/>
+              <defs>
+                <linearGradient id="bowlGrad" x1="40" y1="92" x2="160" y2="135">
+                  <stop stop-color="#f59e0b"/>
+                  <stop offset="1" stop-color="#b45309"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <p class="text-xs text-amber-200 font-semibold mt-1">Ilustrasi Zakat Fitrah (2,5 kg Beras/Jiwa)</p>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-emerald-950/75 rounded-2xl p-5 border border-amber-400/30">
+          <h4 class="font-bold text-amber-300 text-base mb-3">🧮 Kalkulator Zakat Fitrah Keluarga</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Jumlah Anggota Keluarga (Jiwa)</label>
+              <input id="zakat-jiwa" type="number" min="1" value="4" class="w-full px-3 py-2 rounded-xl bg-emerald-900 border border-amber-400/40 text-white font-bold focus:outline-none focus:border-amber-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-200 mb-1">Harga Beras per kg (Rp)</label>
+              <input id="zakat-harga" type="number" min="1000" step="500" value="15000" class="w-full px-3 py-2 rounded-xl bg-emerald-900 border border-amber-400/40 text-white font-bold focus:outline-none focus:border-amber-300" />
+            </div>
+            <button onclick="hitungZakat()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold transition cursor-pointer">
+              Hitung Zakat
+            </button>
+          </div>
+          <div id="zakat-result" class="mt-4 p-3 rounded-xl bg-emerald-900/70 border border-amber-400/25 text-sm text-amber-200 font-semibold hidden"></div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button onclick="showSection(2)" class="px-6 py-3 rounded-xl bg-amber-400 text-emerald-950 font-bold hover:bg-amber-300 transition cursor-pointer">Lanjut ke 2. Infak →</button>
+        </div>
+      </article>
+
+      <!-- ==================== SUB MATERI 2: INFAK ==================== -->
+      <article id="section-2" class="sub-section hidden glass-card rounded-3xl p-6 md:p-8 page-enter">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-400/40">Sub Materi 2 dari 6</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-300">Infak (Menyisihkan Harta di Jalan Allah)</h3>
+            <p class="text-emerald-100 leading-relaxed">
+              <strong class="text-white">Infak</strong> berasal dari kata <em>anfaqa</em> yang artinya mengeluarkan sesuatu (harta/uang) untuk kepentingan kebaikan. Berbeda dengan zakat, infak <strong>tidak memiliki nisab atau batas minimal</strong>.
+            </p>
+            <ul class="space-y-2 text-sm text-emerald-100">
+              <li class="flex items-start gap-2"><span class="text-amber-300">✔</span> <span>Contoh infak: memasukkan uang ke <strong>kotak infak masjid</strong> setiap hari Jumat.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-300">✔</span> <span>Menyumbang untuk pembangunan madrasah, mushola, atau korban bencana.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-300">✔</span> <span>Bentuknya khusus berupa <strong>harta/uang</strong> yang bermanfaat bagi umat.</span></li>
+            </ul>
+            <div class="p-3 rounded-xl bg-emerald-950/70 border-l-4 border-amber-400 text-xs text-amber-100 italic">
+              "Siapapun yang berinfak dengan ikhlas, Allah akan menggantinya dengan yang lebih baik dan melipatgandakan pahalanya."
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-emerald-950/60 rounded-2xl p-5 border border-amber-400/20">
+            <svg width="200" height="175" viewBox="0 0 200 175" fill="none">
+              <circle cx="100" cy="95" r="65" fill="rgba(16,185,129,0.12)"/>
+              <g class="coin-anim">
+                <circle cx="100" cy="30" r="14" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>
+                <text x="100" y="34" text-anchor="middle" fill="#06281e" font-size="11" font-weight="bold">Rp</text>
+              </g>
+              <rect x="48" y="82" width="104" height="72" rx="10" fill="#047857" stroke="#fbbf24" stroke-width="3"/>
+              <rect x="74" y="92" width="52" height="8" rx="4" fill="#022c22"/>
+              <text x="100" y="130" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="bold">KOTAK INFAK</text>
+            </svg>
+            <p class="text-xs text-amber-200 font-semibold mt-1">Ilustrasi Memasukkan Koin ke Kotak Infak</p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="showSection(1)" class="px-5 py-3 rounded-xl bg-emerald-900 border border-amber-400/30 text-amber-200 font-bold hover:bg-emerald-800 transition cursor-pointer">← 1. Zakat</button>
+          <button onclick="showSection(3)" class="px-6 py-3 rounded-xl bg-amber-400 text-emerald-950 font-bold hover:bg-amber-300 transition cursor-pointer">Lanjut ke 3. Sedekah →</button>
+        </div>
+      </article>
+
+      <!-- ==================== SUB MATERI 3: SEDEKAH ==================== -->
+      <article id="section-3" class="sub-section hidden glass-card rounded-3xl p-6 md:p-8 page-enter">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-400/40">Sub Materi 3 dari 6</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-300">Sedekah (Kebaikan yang Luas)</h3>
+            <p class="text-emerald-100 leading-relaxed">
+              <strong class="text-white">Sedekah</strong> adalah segala bentuk kebaikan yang diberikan secara sukarela dan ikhlas kepada orang lain. Sedekah <strong>tidak selalu berupa uang atau benda</strong>!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-emerald-950/70 p-3.5 rounded-2xl border border-amber-400/25">
+                <p class="font-bold text-amber-300 mb-1">😊 Sedekah Non-Harta</p>
+                <p class="text-emerald-100">Tersenyum ramah, menyingkirkan duri/sampah di jalan, mengajar ilmu, dan membantu teman.</p>
+              </div>
+              <div class="bg-emerald-950/70 p-3.5 rounded-2xl border border-amber-400/25">
+                <p class="font-bold text-amber-300 mb-1">🍱 Sedekah Harta</p>
+                <p class="text-emerald-100">Berbagi bekal makanan, menyumbang pakaian layak pakai, atau uang saku kepada yang membutuhkan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-emerald-950/60 rounded-2xl p-5 border border-amber-400/20">
+            <svg width="200" height="165" viewBox="0 0 200 165" fill="none">
+              <circle cx="100" cy="82" r="65" fill="rgba(251,191,36,0.08)"/>
+              <g class="bloom-anim">
+                <path d="M100 118C100 118 52 88 52 56C52 38 66 28 80 28C90 28 97 34 100 41C103 34 110 28 120 28C134 28 148 38 148 56C148 88 100 118 100 118Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+                <circle class="star-twinkle" cx="100" cy="68" r="7" fill="#fef9c3"/>
+              </g>
+              <path d="M55 130C75 118 125 118 145 130" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+              <text x="100" y="150" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">SENYUM &amp; KEBAIKAN</text>
+            </svg>
+            <p class="text-xs text-amber-200 font-semibold mt-1">"Senyummu di hadapan saudaramu adalah sedekah"</p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="showSection(2)" class="px-5 py-3 rounded-xl bg-emerald-900 border border-amber-400/30 text-amber-200 font-bold hover:bg-emerald-800 transition cursor-pointer">← 2. Infak</button>
+          <button onclick="showSection(4)" class="px-6 py-3 rounded-xl bg-amber-400 text-emerald-950 font-bold hover:bg-amber-300 transition cursor-pointer">Lanjut ke 4. Hadiah →</button>
+        </div>
+      </article>
+
+      <!-- ==================== SUB MATERI 4: HADIAH ==================== -->
+      <article id="section-4" class="sub-section hidden glass-card rounded-3xl p-6 md:p-8 page-enter">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-400/40">Sub Materi 4 dari 6</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-300">Hadiah (Tanda Cinta &amp; Penghargaan)</h3>
+            <p class="text-emerald-100 leading-relaxed">
+              <strong class="text-white">Hadiah</strong> adalah pemberian sesuatu kepada seseorang sebagai tanda <em class="text-amber-200">kasih sayang, penghormatan, atau penghargaan</em> atas prestasi dan kebaikan.
+            </p>
+            <ul class="space-y-2 text-sm text-emerald-100">
+              <li class="flex items-start gap-2"><span class="text-amber-300">🎁</span> <span>Diberikan kepada siapa saja (kaya maupun miskin) untuk mempererat persahabatan.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-300">🏆</span> <span>Contoh: hadiah juara kelas, bingkisan untuk guru, atau kado ulang tahun teman.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-300">❤️</span> <span>Rasulullah SAW bersabda: <em>"Saling memberi hadiahlah kalian, niscaya kalian akan saling mencintai."</em></span></li>
+            </ul>
+            <button onclick="toggleGift()" class="px-5 py-2.5 rounded-xl bg-amber-400 text-emerald-950 font-extrabold text-sm hover:bg-amber-300 transition cursor-pointer">
+              🎁 Klik untuk Buka / Tutup Kado!
+            </button>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-emerald-950/60 rounded-2xl p-5 border border-amber-400/20 cursor-pointer" onclick="toggleGift()">
+            <svg id="gift-svg" width="200" height="175" viewBox="0 0 200 175" fill="none">
+              <circle cx="100" cy="95" r="65" fill="rgba(251,191,36,0.08)"/>
+              <g id="gift-sparkle">
+                <text x="100" y="75" text-anchor="middle" fill="#fef08a" font-size="22" font-weight="bold">✨❤️✨</text>
+              </g>
+              <rect x="52" y="88" width="96" height="62" rx="8" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+              <rect x="91" y="88" width="18" height="62" fill="#fef3c7"/>
+              <g id="gift-lid">
+                <rect x="44" y="68" width="112" height="22" rx="6" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+                <rect x="91" y="68" width="18" height="22" fill="#fef3c7"/>
+                <path d="M100 68C84 44 62 50 76 68H100ZM100 68C116 44 138 50 124 68H100Z" fill="#fde68a"/>
+              </g>
+            </svg>
+            <p id="gift-caption" class="text-xs text-amber-200 font-semibold mt-1">Klik kotak kado untuk melihat isinya!</p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="showSection(3)" class="px-5 py-3 rounded-xl bg-emerald-900 border border-amber-400/30 text-amber-200 font-bold hover:bg-emerald-800 transition cursor-pointer">← 3. Sedekah</button>
+          <button onclick="showSection(5)" class="px-6 py-3 rounded-xl bg-amber-400 text-emerald-950 font-bold hover:bg-amber-300 transition cursor-pointer">Lanjut ke 5. Perbedaan &amp; Pohon →</button>
+        </div>
+      </article>
+
+      <!-- ==================== SUB MATERI 5: PERBEDAAN & POHON KEBAIKAN ==================== -->
+      <article id="section-5" class="sub-section hidden glass-card rounded-3xl p-6 md:p-8 page-enter">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-400/40 mb-3">Sub Materi 5 dari 6</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-300 mb-4">Perbedaan &amp; Simulasi Pohon Kebaikan</h3>
+
+        <div class="overflow-x-auto rounded-2xl border border-amber-400/30 mb-6">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-amber-400 text-emerald-950 font-extrabold">
+              <tr>
+                <th class="p-3">Jenis</th>
+                <th class="p-3">Hukum</th>
+                <th class="p-3">Bentuk</th>
+                <th class="p-3">Tujuan Utama</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-amber-400/20 bg-emerald-950/60">
+              <tr><td class="p-3 font-bold text-amber-300">Zakat</td><td class="p-3">Wajib</td><td class="p-3">Harta/Makanan Pokok</td><td class="p-3">Mensucikan harta &amp; jiwa</td></tr>
+              <tr><td class="p-3 font-bold text-amber-300">Infak</td><td class="p-3">Sunnah</td><td class="p-3">Harta/Uang</td><td class="p-3">Membantu kepentingan umat</td></tr>
+              <tr><td class="p-3 font-bold text-amber-300">Sedekah</td><td class="p-3">Sunnah</td><td class="p-3">Harta &amp; Non-Harta (senyum/ilmu)</td><td class="p-3">Membantu sesama dengan ikhlas</td></tr>
+              <tr><td class="p-3 font-bold text-amber-300">Hadiah</td><td class="p-3">Mubah / Sunnah</td><td class="p-3">Barang/Benda</td><td class="p-3">Tanda kasih &amp; penghargaan</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-emerald-950/65 rounded-2xl p-5 border border-amber-400/25">
+          <div class="md:col-span-6 space-y-3">
+            <h4 class="font-bold text-amber-300 text-lg">🌳 Simulasi Pohon Kebaikan</h4>
+            <p class="text-xs sm:text-sm text-emerald-100">Klik tombol kebaikan di bawah ini untuk menyiram dan menumbuhkan daun &amp; buah emas pada pohon kebaikanmu!</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="growTree('Zakat')" class="px-3.5 py-2 rounded-xl bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-bold hover:bg-amber-400 hover:text-emerald-950 transition cursor-pointer">+ Tunaikan Zakat</button>
+              <button onclick="growTree('Infak')" class="px-3.5 py-2 rounded-xl bg-emerald-700/60 border border-emerald-400/50 text-emerald-100 text-xs font-bold hover:bg-emerald-400 hover:text-emerald-950 transition cursor-pointer">+ Masukkan Infak</button>
+              <button onclick="growTree('Sedekah')" class="px-3.5 py-2 rounded-xl bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-bold hover:bg-amber-400 hover:text-emerald-950 transition cursor-pointer">+ Beri Sedekah</button>
+              <button onclick="growTree('Hadiah')" class="px-3.5 py-2 rounded-xl bg-emerald-700/60 border border-emerald-400/50 text-emerald-100 text-xs font-bold hover:bg-emerald-400 hover:text-emerald-950 transition cursor-pointer">+ Beri Hadiah</button>
+            </div>
+            <p id="tree-status" class="text-xs font-semibold text-amber-300">Kebaikan terkumpul: 0 / 5</p>
+          </div>
+          <div class="md:col-span-6 flex justify-center">
+            <svg width="210" height="175" viewBox="0 0 210 175" fill="none">
+              <rect x="94" y="102" width="22" height="58" rx="6" fill="#92400e"/>
+              <path d="M40 160H170" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <circle id="leaf-1" class="tree-leaf" cx="105" cy="84" r="32" fill="#059669" style="transform:scale(0.6); opacity:0.6"/>
+              <circle id="leaf-2" class="tree-leaf" cx="72" cy="86" r="24" fill="#10b981" style="transform:scale(0); opacity:0"/>
+              <circle id="leaf-3" class="tree-leaf" cx="138" cy="86" r="24" fill="#10b981" style="transform:scale(0); opacity:0"/>
+              <circle id="leaf-4" class="tree-leaf" cx="88" cy="54" r="25" fill="#34d399" style="transform:scale(0); opacity:0"/>
+              <circle id="leaf-5" class="tree-leaf" cx="122" cy="54" r="25" fill="#34d399" style="transform:scale(0); opacity:0"/>
+              <circle id="fruit-1" class="tree-leaf" cx="90" cy="78" r="6" fill="#fbbf24" style="transform:scale(0); opacity:0"/>
+              <circle id="fruit-2" class="tree-leaf" cx="125" cy="68" r="6" fill="#fbbf24" style="transform:scale(0); opacity:0"/>
+              <circle id="fruit-3" class="tree-leaf" cx="105" cy="48" r="6" fill="#fde68a" style="transform:scale(0); opacity:0"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="showSection(4)" class="px-5 py-3 rounded-xl bg-emerald-900 border border-amber-400/30 text-amber-200 font-bold hover:bg-emerald-800 transition cursor-pointer">← 4. Hadiah</button>
+          <button onclick="showSection(6)" class="px-6 py-3 rounded-xl bg-amber-400 text-emerald-950 font-bold hover:bg-amber-300 transition cursor-pointer">Lanjut ke 6. Hikmah &amp; Kuis →</button>
+        </div>
+      </article>
+
+      <!-- ==================== SUB MATERI 6: HIKMAH & KUIS INTERAKTIF ==================== -->
+      <article id="section-6" class="sub-section hidden glass-card rounded-3xl p-6 md:p-8 page-enter">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-400/40 mb-2">Sub Materi 6 dari 6</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-300">Hikmah Berbagi &amp; Kuis Interaktif</h3>
+          </div>
+          <div class="flex items-center gap-3 bg-emerald-950/70 px-4 py-2 rounded-2xl border border-amber-400/30">
+            <svg class="float-slow" width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <path d="M6 4h12v4a6 6 0 0 1-12 0V4Z" fill="#fbbf24"/>
+              <path d="M10 14h4v3h-4v-3Zm-2 3h8v2H8v-2Z" fill="#d97706"/>
+              <path d="M6 6H4a2 2 0 0 0 2 3M18 6h2a2 2 0 0 1-2 3" stroke="#fde68a" stroke-width="1.5"/>
+            </svg>
+            <div>
+              <p class="text-[11px] text-emerald-200">Skor Kamu</p>
+              <p id="quiz-score-badge" class="text-lg font-extrabold text-amber-300">0 / 100</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-xs text-center">
+          <div class="bg-emerald-950/70 p-3 rounded-xl border border-amber-400/25">💖 Hati tenang &amp; bahagia</div>
+          <div class="bg-emerald-950/70 p-3 rounded-xl border border-amber-400/25">🤝 Mempererat persaudaraan</div>
+          <div class="bg-emerald-950/70 p-3 rounded-xl border border-amber-400/25">🌿 Harta bersih &amp; berkah</div>
+          <div class="bg-emerald-950/70 p-3 rounded-xl border border-amber-400/25">⭐ Menolak sifat kikir</div>
+        </div>
+
+        <div id="quiz-box" class="bg-emerald-950/80 rounded-2xl p-5 border border-amber-400/35">
+          <div class="flex justify-between items-center text-xs text-amber-200 mb-3">
+            <span id="q-progress" class="font-bold">Pertanyaan 1 dari 5</span>
+            <button onclick="resetQuiz()" class="underline hover:text-white cursor-pointer">Ulangi Kuis</button>
+          </div>
+          <p id="q-text" class="text-base sm:text-lg font-bold text-white mb-4"></p>
+          <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="q-feedback" class="mt-4 p-3 rounded-xl text-sm font-semibold hidden"></div>
+          <div class="mt-4 flex justify-end">
+            <button id="btn-next-q" onclick="nextQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-amber-400 text-emerald-950 font-extrabold text-sm cursor-pointer">Pertanyaan Berikutnya →</button>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="showSection(5)" class="px-5 py-3 rounded-xl bg-emerald-900 border border-amber-400/30 text-amber-200 font-bold hover:bg-emerald-800 transition cursor-pointer">← 5. Perbedaan &amp; Pohon</button>
+          <button onclick="backToCover()" class="px-6 py-3 rounded-xl bg-emerald-800 border border-amber-400/40 text-amber-200 font-bold hover:bg-emerald-700 transition cursor-pointer">🏠 Kembali ke Sampul</button>
+        </div>
+      </article>
+    </main>
+
+    <footer class="mt-10 text-center text-xs text-emerald-200/75 px-4">
+      Media Pembelajaran Interaktif PAI &amp; BP Kelas 5 • Dibuat oleh <strong class="text-amber-300">HERMAN, S.Pd</strong>
+    </footer>
+  </div>
+
+  <script>
+    let soundOn = true;
+    let synth = null;
+    function ensureAudio() {
+      if (!soundOn) return;
+      if (typeof Tone !== 'undefined') {
+        if (Tone.context.state !== 'running') Tone.start();
+        if (!synth) synth = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 } }).toDestination();
+      }
+    }
+    function playBeep(note = 'C5', dur = '8n') {
+      if (!soundOn) return;
+      try { ensureAudio(); synth.triggerAttackRelease(note, dur); } catch(e) {}
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      const icon = soundOn ? '🔊' : '🔇';
+      const txt = soundOn ? 'Suara Aktif' : 'Suara Muted';
+      const ic1 = document.getElementById('sound-icon-cover');
+      const tx1 = document.getElementById('sound-text-cover');
+      const ic2 = document.getElementById('sound-icon-app');
+      if (ic1) ic1.textContent = icon;
+      if (tx1) tx1.textContent = txt;
+      if (ic2) ic2.textContent = icon;
+    }
+
+    function startLearning() {
+      playBeep('E5', '8n');
+      setTimeout(() => playBeep('G5', '8n'), 110);
+      document.getElementById('cover-page').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      showSection(1);
+    }
+    function backToCover() {
+      playBeep('C5', '16n');
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('cover-page').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showSection(num) {
+      playBeep('D5', '16n');
+      document.querySelectorAll('.sub-section').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
+      const sec = document.getElementById('section-' + num);
+      const nav = document.getElementById('nav-' + num);
+      if (sec) sec.classList.remove('hidden');
+      if (nav) nav.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hitungZakat() {
+      playBeep('G5', '16n');
+      const jiwa = Math.max(1, parseInt(document.getElementById('zakat-jiwa').value) || 1);
+      const harga = Math.max(1000, parseInt(document.getElementById('zakat-harga').value) || 15000);
+      const totalBeras = (jiwa * 2.5).toFixed(1);
+      const totalUang = (jiwa * 2.5 * harga).toLocaleString('id-ID');
+      const box = document.getElementById('zakat-result');
+      box.classList.remove('hidden');
+      box.innerHTML = `✅ Untuk <strong>${jiwa} jiwa</strong>, zakat fitrah yang wajib dikeluarkan adalah <strong>${totalBeras} kg beras</strong> atau setara dengan <strong>Rp ${totalUang}</strong>.`;
+    }
+
+    let giftOpen = false;
+    function toggleGift() {
+      giftOpen = !giftOpen;
+      playBeep(giftOpen ? 'A5' : 'E4', '8n');
+      const svg = document.getElementById('gift-svg');
+      const cap = document.getElementById('gift-caption');
+      if (giftOpen) {
+        svg.classList.add('gift-open');
+        cap.textContent = 'Hadiah menumbuhkan rasa saling menyayangi! ❤️';
+      } else {
+        svg.classList.remove('gift-open');
+        cap.textContent = 'Klik kotak kado untuk melihat isinya!';
+      }
+    }
+
+    let treeCount = 0;
+    function growTree(label) {
+      if (treeCount < 5) {
+        treeCount++;
+        playBeep(['C5','D5','E5','G5','A5'][treeCount-1], '8n');
+        const leaf = document.getElementById('leaf-' + treeCount);
+        if (leaf) { leaf.style.transform = 'scale(1)'; leaf.style.opacity = '1'; }
+        if (treeCount >= 3) document.getElementById('fruit-1').style.cssText = 'transform:scale(1); opacity:1;';
+        if (treeCount >= 4) document.getElementById('fruit-2').style.cssText = 'transform:scale(1); opacity:1;';
+        if (treeCount >= 5) document.getElementById('fruit-3').style.cssText = 'transform:scale(1); opacity:1;';
+        document.getElementById('tree-status').textContent = `Kebaikan terkumpul: ${treeCount} / 5 (${label} ditambahkan!)`;
+      } else {
+        playBeep('C6', '8n');
+        document.getElementById('tree-status').textContent = 'MasyaAllah! Pohon kebaikanmu sudah tumbuh subur & berbuah emas! ✨';
+      }
+    }
+
+    const questions = [
+      {
+        q: "Zakat yang wajib dikeluarkan setiap muslim pada bulan Ramadan berupa makanan pokok sebesar 2,5 kg per jiwa disebut...",
+        opts: ["Zakat Mal", "Zakat Fitrah", "Infak", "Hadiah"],
+        ans: 1
+      },
+      {
+        q: "Pemberian sukarela yang TIDAK selalu berupa uang, misalnya tersenyum ramah atau menyingkirkan duri di jalan, adalah...",
+        opts: ["Zakat Fitrah", "Zakat Mal", "Sedekah", "Nisab"],
+        ans: 2
+      },
+      {
+        q: "Berikut ini yang hukumnya WAJIB ditunaikan bagi yang memenuhi syarat adalah...",
+        opts: ["Zakat", "Infak", "Sedekah", "Hadiah"],
+        ans: 0
+      },
+      {
+        q: "Memberikan kado atau bingkisan kepada teman yang berprestasi sebagai tanda penghargaan disebut...",
+        opts: ["Zakat", "Infak", "Sedekah", "Hadiah"],
+        ans: 3
+      },
+      {
+        q: "Memasukkan uang ke dalam kotak masjid setiap hari Jumat termasuk contoh...",
+        opts: ["Zakat Fitrah", "Infak", "Hadiah", "Warisan"],
+        ans: 1
+      }
+    ];
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const cur = questions[qIndex];
+      document.getElementById('q-progress').textContent = `Pertanyaan ${qIndex + 1} dari ${questions.length}`;
+      document.getElementById('q-text').textContent = cur.q;
+      const optsEl = document.getElementById('q-options');
+      optsEl.innerHTML = '';
+      document.getElementById('q-feedback').classList.add('hidden');
+      document.getElementById('btn-next-q').classList.add('hidden');
+      answered = false;
+
+      cur.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'p-3.5 rounded-xl bg-emerald-900/90 border border-amber-400/35 text-left text-sm font-semibold text-white hover:bg-emerald-800 transition cursor-pointer';
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.onclick = () => checkAnswer(i, btn);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(idx, btn) {
+      if (answered) return;
+      answered = true;
+      const cur = questions[qIndex];
+      const fb = document.getElementById('q-feedback');
+      fb.classList.remove('hidden');
+      if (idx === cur.ans) {
+        score += 20;
+        playBeep('G5', '8n');
+        btn.className = 'p-3.5 rounded-xl bg-emerald-500 border-2 border-yellow-300 text-left text-sm font-extrabold text-emerald-950';
+        fb.className = 'mt-4 p-3 rounded-xl text-sm font-semibold bg-emerald-500/20 border border-emerald-400 text-emerald-200';
+        fb.textContent = '🎉 MasyaAllah, Benar! (+20 poin)';
+      } else {
+        playBeep('C4', '8n');
+        btn.className = 'p-3.5 rounded-xl bg-rose-600/80 border-2 border-rose-300 text-left text-sm font-bold text-white';
+        fb.className = 'mt-4 p-3 rounded-xl text-sm font-semibold bg-rose-500/20 border border-rose-400 text-rose-200';
+        fb.textContent = `Kurang tepat. Jawaban yang benar adalah: ${cur.opts[cur.ans]}`;
+      }
+      document.getElementById('header-score').textContent = score;
+      document.getElementById('quiz-score-badge').textContent = `${score} / 100`;
+      if (qIndex < questions.length - 1) {
+        document.getElementById('btn-next-q').classList.remove('hidden');
+      } else {
+        const finalMsg = document.createElement('p');
+        finalMsg.className = 'mt-2 text-amber-300 font-bold';
+        finalMsg.textContent = `🏆 Kuis selesai! Skor akhir kamu: ${score} / 100. Barakallahu fiik!`;
+        fb.appendChild(finalMsg);
+      }
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      renderQuestion();
+    }
+    function resetQuiz() {
+      qIndex = 0;
+      score = 0;
+      document.getElementById('header-score').textContent = '0';
+      document.getElementById('quiz-score-badge').textContent = '0 / 100';
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
